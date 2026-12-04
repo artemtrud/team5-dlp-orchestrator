@@ -34,9 +34,9 @@ services:
 
   migrator:
     image: migrate/migrate
-    container_name: team5-migrator
+    container_name: team5-sql-migrator
     volumes:
-      - ./migrations:/migrations
+      - ./migrations/migrations:/migrations:ro
     command:
       - "-path"
       - "/migrations"

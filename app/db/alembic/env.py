@@ -11,8 +11,8 @@ import sys
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 from app.db.database import Base
-from app.db.models import User, Incident, RawEvent, DetectedEntity, PolicyVerdict, AuditLog
-from app.core.config import settings
+from app.db.models import User
+from app.db.core.config import settings
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)

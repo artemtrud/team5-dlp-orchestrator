@@ -4,13 +4,9 @@ from pydantic import BaseModel, Field, IPvAnyAddress, field_validator
 
 class EntityType(str, Enum):
     PERSON = "PERSON"
-    PASSPORT = "PASSPORT"
-    SNILS = "SNILS"
-    INN = "INN"
     PHONE = "PHONE"
     EMAIL = "EMAIL"
     ADDRESS = "ADDRESS"
-    BANK_CARD = "BANK_CARD"
     SECRET = "SECRET"
     NDA_MARKER = "NDA_MARKER"
     API_KEY = "API_KEY"
@@ -31,7 +27,7 @@ class MaskedEntity(BaseModel):
     @classmethod
     def ensure_masked(cls, v: str) -> str:
         if "*" not in v and "#" not in v and "[MASKED]" not in v:
-            raise ValueError("Передано немаскированное значение ПДн! Разрешены только маскированные данные.")
+            raise ValueError("Передано немаскированное значение! Разрешены только маскированные данные.")
         return v
 
 class DnsEventIn(BaseModel):
@@ -46,4 +42,4 @@ class ProxyEventIn(BaseModel):
     action: PolicyAction
     policy_name: str = "default_policy"
     reason: str | None = None
-    entities: list[MaskedEntity] = []
+    entities: list[MaskedEntity] = Field(default_factory=list)

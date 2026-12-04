@@ -3,8 +3,19 @@ import os
 from fastapi import FastAPI, Header, HTTPException, status
 import redis.asyncio as redis
 from app.schemas.contracts import DnsEventIn, ProxyEventIn
+from app.api.auth import router as auth_router
+from app.api.endpoints import router as frontend_router
+
 
 app = FastAPI(title="LLM DLP Orchestrator (Team 5)", version="1.0.0")
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1/auth",
+    tags=["Authentication"]
+)
+app.include_router(frontend_router)
+
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://event-bus:6379/0")
 DNS_API_KEY = os.getenv("DNS_SERVICE_API_KEY", "dns_secret_token_123")

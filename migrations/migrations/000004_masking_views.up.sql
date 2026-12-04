@@ -30,10 +30,14 @@ FROM incidents i;
 CREATE VIEW v_entities_masked AS
 SELECT
     e.id, e.incident_id, e.type,
-    CASE e.type
-        WHEN 'user' THEN mask_value(e.value)
-        ELSE e.value
-    END AS value,
+    CASE
+    WHEN e.type = 'user'
+         AND e.value NOT LIKE '%*%'
+         AND e.value NOT LIKE '%#%'
+         AND e.value <> '[MASKED]'
+    THEN mask_value(e.value)
+    ELSE e.value
+END AS value,
     e.first_seen, e.last_seen, e.attrs
 FROM entities e;
 
